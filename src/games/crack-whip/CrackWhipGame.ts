@@ -3,14 +3,22 @@ import { COLORS } from '../../shared/constants';
 import { Storage } from '../../shared/storage';
 import { Haptics } from '../../shared/haptics';
 
-const WHIP_TYPES = [
+interface WhipType {
+  id: string;
+  name: string;
+  color: number;
+  price: number;
+  unlocked?: boolean;
+}
+
+const WHIP_TYPES: readonly WhipType[] = [
   { id: 'classic', name: 'Classic Leather', color: 0x8b4513, price: 0, unlocked: true },
   { id: 'golden', name: 'Golden Whip', color: 0xffd700, price: 50 },
   { id: 'fire', name: 'Fire Whip', color: 0xff4500, price: 100 },
   { id: 'electric', name: 'Thunder Whip', color: 0x00bfff, price: 200 },
   { id: 'neon', name: 'Neon Whip', color: 0xff00ff, price: 300 },
   { id: 'rainbow', name: 'Rainbow Whip', color: 0xff6b35, price: 500 },
-] as const;
+];
 
 export class CrackWhipScene extends Phaser.Scene {
   private whipSegments: Phaser.GameObjects.Arc[] = [];
